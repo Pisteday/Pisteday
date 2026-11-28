@@ -1,7 +1,8 @@
-// Delete the signed-in user's account and everything kept with it (profile,
-// saved days; payments too, by cascade). The right to erasure (GDPR art. 17).
-// Bookkeeping: export the payments you must keep for the tax office first,
-// or keep them elsewhere (Mollie keeps its own records of every payment).
+// Delete the signed-in user's account and everything kept with it (profile
+// and saved days, by cascade). The right to erasure (GDPR art. 17).
+// Payments stay for the bookkeeping (Dutch tax law: 7 years), no longer
+// linked to the person: payments.user_id becomes null (on delete set null,
+// migration 20261128000000_keep_payments.sql).
 
 import { admin, cors, json, signedInUser } from '../_shared/http.ts';
 

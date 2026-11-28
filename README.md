@@ -538,6 +538,13 @@ How it fits together:
   button only works once it is ticked. The checkout function refuses a payment without it
   (`waiveWithdrawal`) and keeps the moment in `payments.withdrawal_waived_at` and in the Mollie
   payment's metadata, as proof (migration `20261114000000_withdrawal_consent.sql`).
+- **Deleting an account** (`supabase/functions/delete-account`, Settings → Account settings →
+  Delete my account): deletes the auth user, and with it the profile and saved routes (on delete
+  cascade). Payments stay, as Dutch tax law requires keeping financial records for 7 years, but
+  without the link to the person: `payments.user_id` becomes null (on delete set null, migration
+  `20261128000000_keep_payments.sql`). Such rows are seen by nobody but the service role (the
+  policy is `auth.uid() = user_id`). `mollie-webhook` still updates their status (a refund, say)
+  but grants no pass. Delete them by hand once they are older than 7 years.
 - **Changing a saved route**: the ⋯ beside a saved route in My routes, or its filled ★ while it is open, opens its own
   menu: **Rename**, **Change plan**, **Save as a copy** (of the route on screen) and **Delete this
   route**. **Change plan** opens it in the Plan tab, in the planner it was made with. A **route to a
