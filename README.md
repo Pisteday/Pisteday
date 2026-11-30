@@ -571,7 +571,7 @@ for are not affected either way.
 
 **Setting it up** (once), all from the browser:
 
-1. Create a project at [supabase.com](https://supabase.com), region **EU (Frankfurt)**, and note
+1. Create a project at [supabase.com](https://supabase.com), an **EU region** (Pisteday's: West EU, Ireland, `eu-west-1`; named in `privacy.html`), and note
    the database password you choose. Sign the data processing agreement (Settings → Legal).
 2. In GitHub, Settings → Secrets and variables → Actions, add three repository secrets:
    `SUPABASE_ACCESS_TOKEN` (supabase.com → Account → Access tokens), `SUPABASE_PROJECT_REF`
