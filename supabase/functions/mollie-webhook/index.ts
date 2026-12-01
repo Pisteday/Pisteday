@@ -25,14 +25,17 @@ Deno.serve(async req => {
     console.error(err);
     return new Response('Try again', { status: 502 }); // Mollie retries
   }
-  if (payment.metadata?.user_id !== row.user_id) return new Response('ok');
+  // A row without user_id belongs to an account deleted since: the row is
+  // kept for the bookkeeping (7 years), so its status is still brought up to
+  // date (a refund, say), but there is no one left to give a pass to.
+  if (row.user_id && payment.metadata?.user_id !== row.user_id) return new Response('ok');
 
   await db.from('payments').update({
     status: payment.status,
     paid_at: payment.paidAt || null,
   }).eq('id', id);
 
-  if (payment.status === 'paid' && row.status !== 'paid') {
+  if (row.user_id && payment.status === 'paid' && row.status !== 'paid') {
     // The season the payment was for, valid until that season's end; a pass
     // already running longer stays as it is.
     const paidAt = new Date(payment.paidAt || Date.now());
