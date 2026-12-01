@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-23",
+ "updated": "2026-11-30",
  "minShare": 75,
  "areas": {
   "4-vallees-verbier-la-tzoumaz-nendaz-veys-ch": {
@@ -47,6 +47,18 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/arosa_lenzerheide"
+    }
+   ]
+  },
+  "aussois-fr": {
+   "name": "Aussois",
+   "country": "FR",
+   "share": 78,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "aussois"
     }
    ]
   },
@@ -131,6 +143,18 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/san_bernardino"
+    }
+   ]
+  },
+  "courchevel-fr": {
+   "name": "Courchevel",
+   "country": "FR",
+   "share": 96,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "courchevel"
     }
    ]
   },
@@ -338,6 +362,18 @@
     }
    ]
   },
+  "gourette-fr": {
+   "name": "Gourette",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "gourette"
+    }
+   ]
+  },
   "grachen-ch": {
    "name": "Grächen",
    "country": "CH",
@@ -347,6 +383,18 @@
     {
      "provider": "infosnow",
      "pid": 52
+    }
+   ]
+  },
+  "grand-tourmalet-fr": {
+   "name": "Grand Tourmalet",
+   "country": "FR",
+   "share": 85,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "grand-tourmalet"
     }
    ]
   },
@@ -419,6 +467,18 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/koessen"
+    }
+   ]
+  },
+  "hochoetz-at": {
+   "name": "Hochoetz",
+   "country": "AT",
+   "share": 92,
+   "bron": "intermaps.com",
+   "sources": [
+    {
+     "provider": "intermaps",
+     "project": "https://winter.intermaps.com/hochoetz"
     }
    ]
   },
@@ -616,6 +676,18 @@
     }
    ]
   },
+  "les-angles-els-angles-fr": {
+   "name": "Les Angles, Els Angles",
+   "country": "FR",
+   "share": 88,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "les-angles"
+    }
+   ]
+  },
   "les-arcs-fr": {
    "name": "Les Arcs",
    "country": "FR",
@@ -661,6 +733,18 @@
     {
      "provider": "infosnow",
      "pid": 48
+    }
+   ]
+  },
+  "loser-altaussee-at": {
+   "name": "Loser-Altaussee",
+   "country": "AT",
+   "share": 86,
+   "bron": "intermaps.com",
+   "sources": [
+    {
+     "provider": "intermaps",
+     "project": "https://winter.intermaps.com/loser"
     }
    ]
   },
@@ -892,6 +976,18 @@
     }
    ]
   },
+  "queyras-molines-saint-veran-fr": {
+   "name": "Queyras - Molines/Saint-Véran",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "queyras"
+    }
+   ]
+  },
   "ramsau-am-dachstein-at": {
    "name": "Ramsau am Dachstein",
    "country": "AT",
@@ -1037,6 +1133,18 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/zugspitzbahn_garmisch"
+    }
+   ]
+  },
+  "skigebiet-oberwiesenthal-de": {
+   "name": "Skigebiet Oberwiesenthal",
+   "country": "DE",
+   "share": 83,
+   "bron": "intermaps.com",
+   "sources": [
+    {
+     "provider": "intermaps",
+     "project": "https://winter.intermaps.com/fichtelberg"
     }
    ]
   },
