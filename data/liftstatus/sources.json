@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "minShare": 75,
  "areas": {
   "4-vallees-verbier-la-tzoumaz-nendaz-veys-ch": {
@@ -11,18 +11,6 @@
     {
      "provider": "infosnow",
      "pid": 36
-    }
-   ]
-  },
-  "albiez-montrond-fr": {
-   "name": "Albiez-Montrond",
-   "country": "FR",
-   "share": 100,
-   "bron": "lumiplan.pro",
-   "sources": [
-    {
-     "provider": "lumiplan",
-     "station": "albiez-montrond"
     }
    ]
   },
@@ -65,7 +53,7 @@
   "bad-kleinkirchheim-at-2": {
    "name": "Bad Kleinkirchheim",
    "country": "AT",
-   "share": 100,
+   "share": 95,
    "bron": "intermaps.com",
    "sources": [
     {
@@ -134,6 +122,18 @@
     }
    ]
   },
+  "chastreix-sancy-fr": {
+   "name": "Chastreix-Sancy",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "chastreix-sancy"
+    }
+   ]
+  },
   "confin-san-bernardino-ch": {
    "name": "Confin / San Bernardino",
    "country": "CH",
@@ -170,6 +170,18 @@
     }
    ]
   },
+  "devoluy-fr": {
+   "name": "Dévoluy",
+   "country": "FR",
+   "share": 90,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "super-devoluy"
+    }
+   ]
+  },
   "drei-zinnen-tre-cime-drei-zinnen-tre-cim-it": {
    "name": "Drei Zinnen - Tre Cime, Drei Zinnen, Tre Cime",
    "country": "IT",
@@ -203,6 +215,18 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/engelberg"
+    }
+   ]
+  },
+  "espace-diamant-fr": {
+   "name": "Espace Diamant",
+   "country": "FR",
+   "share": 80,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "espace-diamant"
     }
    ]
   },
@@ -254,6 +278,22 @@
     }
    ]
   },
+  "foret-blanche-vars-risoul-fr": {
+   "name": "Forêt Blanche : Vars/Risoul",
+   "country": "FR",
+   "share": 79,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "vars"
+    },
+    {
+     "provider": "lumiplan",
+     "station": "risoul"
+    }
+   ]
+  },
   "formigueres-fr": {
    "name": "Formiguères",
    "country": "FR",
@@ -299,6 +339,18 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/gargellen"
+    }
+   ]
+  },
+  "gavarnie-gedre-fr": {
+   "name": "Gavarnie-Gèdre",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "gavarnie"
     }
    ]
   },
@@ -398,6 +450,18 @@
     }
    ]
   },
+  "grandvalira-ad": {
+   "name": "GrandValira",
+   "country": "AD",
+   "share": 84,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "grandvalira"
+    }
+   ]
+  },
   "grebenzen-at": {
    "name": "Grebenzen",
    "country": "AT",
@@ -470,18 +534,6 @@
     }
    ]
   },
-  "hochoetz-at": {
-   "name": "Hochoetz",
-   "country": "AT",
-   "share": 92,
-   "bron": "intermaps.com",
-   "sources": [
-    {
-     "provider": "intermaps",
-     "project": "https://winter.intermaps.com/hochoetz"
-    }
-   ]
-  },
   "hochrindl-at": {
    "name": "Hochrindl",
    "country": "AT",
@@ -503,6 +555,30 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/hochzeiger"
+    }
+   ]
+  },
+  "hochzillertal-hochfugen-at": {
+   "name": "Hochzillertal-Hochfügen",
+   "country": "AT",
+   "share": 97,
+   "bron": "intermaps.com",
+   "sources": [
+    {
+     "provider": "intermaps",
+     "project": "https://winter.intermaps.com/spieljoch"
+    }
+   ]
+  },
+  "isola-2000-fr": {
+   "name": "Isola 2000",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "isola-2000"
     }
    ]
   },
@@ -600,7 +676,7 @@
    "sources": [
     {
      "provider": "intermaps",
-     "project": "https://winter.intermaps.com/hochoetz_kuehtai"
+     "project": "https://winter.intermaps.com/hochoetz"
     }
    ]
   },
@@ -676,18 +752,6 @@
     }
    ]
   },
-  "les-angles-els-angles-fr": {
-   "name": "Les Angles, Els Angles",
-   "country": "FR",
-   "share": 88,
-   "bron": "lumiplan.pro",
-   "sources": [
-    {
-     "provider": "lumiplan",
-     "station": "les-angles"
-    }
-   ]
-  },
   "les-arcs-fr": {
    "name": "Les Arcs",
    "country": "FR",
@@ -700,15 +764,15 @@
     }
    ]
   },
-  "les-contamines-fr": {
-   "name": "Les Contamines",
+  "les-houches-saint-gervais-fr": {
+   "name": "Les Houches - Saint-Gervais",
    "country": "FR",
-   "share": 96,
+   "share": 93,
    "bron": "lumiplan.pro",
    "sources": [
     {
      "provider": "lumiplan",
-     "station": "megeve"
+     "station": "chamonix"
     }
    ]
   },
@@ -772,10 +836,22 @@
     }
    ]
   },
+  "megeve-fr": {
+   "name": "Megève",
+   "country": "FR",
+   "share": 96,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "megeve"
+    }
+   ]
+  },
   "meribel-fr": {
    "name": "Méribel",
    "country": "FR",
-   "share": 92,
+   "share": 90,
    "bron": "lumiplan.pro",
    "sources": [
     {
@@ -901,6 +977,18 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/passo_stelvio"
+    }
+   ]
+  },
+  "peyragudes-fr": {
+   "name": "Peyragudes",
+   "country": "FR",
+   "share": 94,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "peyragudes"
     }
    ]
   },
@@ -1100,18 +1188,6 @@
     }
    ]
   },
-  "ski-amade-flachau-wagrain-at": {
-   "name": "Ski amadé: Flachau, Wagrain",
-   "country": "AT",
-   "share": 100,
-   "bron": "intermaps.com",
-   "sources": [
-    {
-     "provider": "intermaps",
-     "project": "https://winter.intermaps.com/salzburger_sportwelt"
-    }
-   ]
-  },
   "ski-gastein-schlossalm-angertal-stubnerk-at": {
    "name": "Ski Gastein - Schlossalm/Angertal/Stubnerkogel",
    "country": "AT",
@@ -1308,6 +1384,18 @@
     }
    ]
   },
+  "valfrejus-fr": {
+   "name": "Valfréjus",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "valfrejus"
+    }
+   ]
+  },
   "venet-at": {
    "name": "Venet",
    "country": "AT",
@@ -1317,6 +1405,18 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/venet"
+    }
+   ]
+  },
+  "wagrain-at": {
+   "name": "Wagrain",
+   "country": "AT",
+   "share": 100,
+   "bron": "intermaps.com",
+   "sources": [
+    {
+     "provider": "intermaps",
+     "project": "https://winter.intermaps.com/salzburger_sportwelt"
     }
    ]
   },
