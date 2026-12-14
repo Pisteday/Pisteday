@@ -1,11 +1,11 @@
 # Live lift status: sources
 
-Run 2026-12-07T16:13 UTC, 8 min. 2173 candidate sources, 154 with lifts.
+Run 2026-12-14T21:37 UTC, 7 min. 2187 candidate sources, 158 with lifts.
 
-**121 areas with live lift status** (at least 75 % of their named lifts matched).
+**123 areas with live lift status** (at least 75 % of their named lifts matched).
 
-- Per country: AT 56, FR 32, CH 15, IT 8, DE 8, AD 1, LI 1
-- Per provider: intermaps 81, lumiplan 33, infosnow 6, micado 3
+- Per country: AT 55, FR 34, CH 15, DE 9, IT 8, AD 1, LI 1
+- Per provider: intermaps 81, lumiplan 35, infosnow 7, micado 3
 
 | Area | Country | Source | Match | Live |
 |---|---|---|---:|---|
@@ -33,28 +33,29 @@ Run 2026-12-07T16:13 UTC, 8 min. 2173 candidate sources, 154 with lifts.
 | Silvretta Montafon | AT | intermaps winter.intermaps.com/montafon | 100 % | yes |
 | Ski Gastein - Schlossalm/Angertal/Stubnerkogel | AT | intermaps winter.intermaps.com/ski_gastein | 100 % | yes |
 | Skigebiet Petzen | AT | intermaps winter.intermaps.com/petzen | 100 % | yes |
+| Sonnenkopf | AT | intermaps winter.intermaps.com/sonnenkopf | 100 % | yes |
 | Turracher Höhe | AT | intermaps winter.intermaps.com/turracher_hoehe | 100 % | yes |
 | Venet | AT | intermaps winter.intermaps.com/venet | 100 % | yes |
 | Wagrain | AT | intermaps winter.intermaps.com/salzburger_sportwelt | 100 % | yes |
 | Weinebene | AT | intermaps winter.intermaps.com/weinebene | 100 % | yes |
 | Zillertal Arena | AT | intermaps zillertal.intermaps.com/zillertal_uebersicht | 100 % | yes |
 | Braunwald | CH | intermaps winter.intermaps.com/braunwald | 100 % | yes |
+| Chäserrugg-Alt St. Johann | CH | infosnow pid 154 | 100 % | yes |
 | Confin / San Bernardino | CH | intermaps winter.intermaps.com/san_bernardino | 100 % | yes |
-| Glacier 3000 | CH | intermaps winter.intermaps.com/gstaad | 100 % | yes |
 | Hoch-Ybrig | CH | intermaps winter.intermaps.com/hoch_ybrig | 100 % | yes |
 | Lauchernalp | CH | intermaps winter.intermaps.com/lauchernalp | 100 % | yes |
 | Leukerbad (Torrent) | CH | infosnow pid 48 | 100 % | yes |
 | Saas Grund | CH | intermaps winter.intermaps.com/saastal | 100 % | yes |
-| Wildhaus | CH | infosnow pid 154 | 100 % | yes |
+| Schönried - Saanenmöser - Zweisimmen - St. Stephan | CH | intermaps winter.intermaps.com/gstaad + infosnow pid 39 | 100 % | yes |
 | Ofterschwang/​Gunzesried | DE | intermaps winter.intermaps.com/ofterschwang | 100 % | yes |
 | Skigebiet Garmisch-Classic | DE | intermaps winter.intermaps.com/zugspitzbahn_garmisch | 100 % | yes |
 | Skigebiet Spitzingsee - Tegernsee | DE | intermaps winter.intermaps.com/spitzingsee | 100 % | yes |
 | Skiliftkarussell Winterberg | DE | intermaps winter.intermaps.com/winterberg | 100 % | yes |
+| Balme - Vallorcine | FR | lumiplan chamonix | 100 % | yes |
 | Chastreix-Sancy | FR | lumiplan chastreix-sancy | 100 % | yes |
 | Font d'Urle Chaud Clapier | FR | lumiplan font-d-urle | 100 % | yes |
 | Formiguères | FR | lumiplan formigueres | 100 % | yes |
 | Gavarnie-Gèdre | FR | lumiplan gavarnie | 100 % | yes |
-| Gourette | FR | lumiplan gourette | 100 % | yes |
 | Isola 2000 | FR | lumiplan isola-2000 | 100 % | yes |
 | La Norma | FR | lumiplan la-norma | 100 % | yes |
 | Lélex | FR | lumiplan monts-jura | 100 % | yes |
@@ -62,7 +63,6 @@ Run 2026-12-07T16:13 UTC, 8 min. 2173 candidate sources, 154 with lifts.
 | Metabief - Mont d'or | FR | lumiplan metabief | 100 % | yes |
 | Montagnes de Lans | FR | lumiplan lans-en-vercors | 100 % | yes |
 | Orelle | FR | lumiplan orelle | 100 % | yes |
-| Puy-Saint-Vincent | FR | lumiplan puy-saint-vincent | 100 % | yes |
 | Queyras - Molines/Saint-Véran | FR | lumiplan queyras | 100 % | yes |
 | Valfréjus | FR | lumiplan valfrejus | 100 % | yes |
 | Forni di Sopra | IT | intermaps winter.intermaps.com/forni_di_sopra | 100 % | yes |
@@ -78,6 +78,7 @@ Run 2026-12-07T16:13 UTC, 8 min. 2173 candidate sources, 154 with lifts.
 | Arosa Lenzerheide | CH | intermaps winter.intermaps.com/arosa_lenzerheide | 96 % | yes |
 | Saas Fee | CH | intermaps winter.intermaps.com/saas_fee | 96 % | yes |
 | Courchevel | FR | lumiplan courchevel | 96 % | yes |
+| La Plagne | FR | lumiplan la-plagne | 96 % | yes |
 | Les Ménuires | FR | lumiplan les-menuires | 96 % | yes |
 | Megève | FR | lumiplan megeve | 96 % | yes |
 | Kronplatz - Plan de Corones, Kronplatz, Plan de Corones | IT | intermaps winter.intermaps.com/kronplatz | 96 % | yes |
@@ -91,38 +92,39 @@ Run 2026-12-07T16:13 UTC, 8 min. 2173 candidate sources, 154 with lifts.
 | Flumserberg | CH | infosnow pid 37 | 94 % | yes |
 | Peyragudes | FR | lumiplan peyragudes | 94 % | yes |
 | Engelberg Titlis | CH | intermaps winter.intermaps.com/engelberg | 93 % | yes |
-| Les Houches - Saint-Gervais | FR | lumiplan chamonix | 93 % | yes |
 | Berwang | AT | intermaps winter.intermaps.com/berwang | 92 % | yes |
 | Kals-Matrei | AT | intermaps winter.intermaps.com/kals_matrei | 92 % | yes |
 | Pizol | CH | infosnow pid 47 | 92 % | yes |
 | Sudelfeld - Bayrischzell | DE | intermaps winter.intermaps.com/sudelfeld | 92 % | yes |
 | Espace Liberté | FR | intermaps winter.intermaps.com/portes_du_soleil | 92 % | yes |
 | Grächen | CH | infosnow pid 52 | 91 % | yes |
-| Sonnenkopf | AT | intermaps winter.intermaps.com/sonnenkopf | 90 % | yes |
-| Dévoluy | FR | lumiplan super-devoluy | 90 % | yes |
+| Galibier-Thabor | FR | lumiplan galibier-thabor | 90 % | yes |
 | Méribel | FR | lumiplan meribel | 90 % | yes |
+| Drei Zinnen - Tre Cime, Drei Zinnen, Tre Cime | IT | intermaps winter.intermaps.com/drei_zinnen | 90 % | yes |
 | Les Arcs | FR | lumiplan les-arcs | 89 % | yes |
-| Drei Zinnen - Tre Cime, Drei Zinnen, Tre Cime | IT | intermaps winter.intermaps.com/drei_zinnen | 89 % | yes |
 | Gargellen | AT | intermaps winter.intermaps.com/gargellen | 88 % | yes |
 | Weißsee Gletscherwelt | AT | intermaps winter.intermaps.com/weisssee_gletscherwelt | 88 % | yes |
+| Abondance | FR | lumiplan abondance | 88 % | yes |
 | Le Lioran | FR | lumiplan le-lioran | 88 % | yes |
+| Les Angles, Els Angles | FR | lumiplan les-angles | 88 % | yes |
 | Station du Col de Rousset | FR | lumiplan col-de-rousset | 88 % | yes |
-| Dreiländereck - Arnoldstein | AT | intermaps winter.intermaps.com/dreilaendereck | 86 % | yes |
 | Großglockner Heiligenblut | AT | intermaps winter.intermaps.com/heiligenblut | 86 % | yes |
 | Hochrindl | AT | intermaps winter.intermaps.com/hochrindl | 86 % | yes |
 | Loser-Altaussee | AT | intermaps winter.intermaps.com/loser | 86 % | yes |
 | Obergurgl-Hochgurgl | AT | intermaps winter.intermaps.com/obergurgl_hochgurgl | 85 % | yes |
+| Skigebiet Steinplatte Winklmoosalm | AT | micado www.steinplatte.tirol steinplatte | 85 % | yes |
+| Dévoluy | FR | lumiplan super-devoluy | 85 % | yes |
 | Grand Tourmalet | FR | lumiplan grand-tourmalet | 85 % | yes |
 | GrandValira | AD | lumiplan grandvalira | 84 % | yes |
 | Grebenzen | AT | intermaps winter.intermaps.com/grebenzen | 83 % | yes |
 | Klippitztörl | AT | intermaps winter.intermaps.com/klippitztoerl | 83 % | yes |
+| Hörnerbahn Bolsterlang | DE | intermaps winter.intermaps.com/hoernerbahn | 83 % | yes |
 | Skigebiet Oberwiesenthal | DE | intermaps winter.intermaps.com/fichtelberg | 83 % | yes |
 | Annaberg | AT | intermaps winter.intermaps.com/annaberg | 80 % | yes |
 | Bergeralm | AT | intermaps winter.intermaps.com/bergeralm | 80 % | yes |
 | Glungezer | AT | intermaps winter.intermaps.com/glungezer | 80 % | yes |
 | Espace Diamant | FR | lumiplan espace-diamant | 80 % | yes |
 | Malbun | LI | intermaps winter.intermaps.com/malbun | 80 % | yes |
-| Skigebiet Steinplatte Winklmoosalm | AT | micado www.steinplatte.tirol steinplatte | 79 % | yes |
 | Forêt Blanche : Vars/Risoul | FR | lumiplan vars + lumiplan risoul | 79 % | yes |
 | Hochkössen - Unterberghorn | AT | intermaps winter.intermaps.com/koessen | 78 % | yes |
 | Aussois | FR | lumiplan aussois | 78 % | yes |
@@ -132,13 +134,16 @@ Run 2026-12-07T16:13 UTC, 8 min. 2173 candidate sources, 154 with lifts.
 | Gletscher-Skigebiet Zugspitze, Ski resort Zugspitze | DE | intermaps winter.intermaps.com/zugspitzplatt | 75 % | yes |
 | Axamer Lizum - Muttereralm | AT | intermaps winter.intermaps.com/axamer_lizum | 73 % | no |
 | Kreischberg | AT | intermaps winter.intermaps.com/kreischberg | 73 % | no |
-| Stuhleck - Semmering | AT | intermaps winter.intermaps.com/stuhleck | 73 % | no |
+| Dreiländereck - Arnoldstein | AT | intermaps winter.intermaps.com/dreilaendereck | 71 % | no |
 | Skigebiet Diedamskopf | AT | intermaps winter.intermaps.com/diedamskopf | 71 % | no |
 | Brauneck | DE | intermaps winter.intermaps.com/brauneck | 71 % | no |
+| Puy-Saint-Vincent | FR | lumiplan puy-saint-vincent | 70 % | no |
+| Stuhleck - Semmering | AT | intermaps winter.intermaps.com/stuhleck | 64 % | no |
 | Raurisertal | AT | intermaps winter.intermaps.com/rauris | 60 % | no |
+| Val d'Allos - La Foux | FR | lumiplan val-d-allos | 60 % | no |
 | Sulden | IT | intermaps winter.intermaps.com/sulden | 60 % | no |
 | Le Grand Massif | FR | lumiplan flaine + lumiplan les-carroz | 58 % | no |
-| Galibier-Thabor | FR | lumiplan galibier-thabor | 47 % | no |
+| La Clusaz | FR | lumiplan la-clusaz | 48 % | no |
 | Goldeck | AT | intermaps winter.intermaps.com/goldeck | 40 % | no |
+| Tignes - Val d'Isère | FR | lumiplan tignes | 33 % | no |
 | Wurzeralm | AT | intermaps winter.intermaps.com/wurzeralm | 31 % | no |
-| Tignes - Val d'Isère | FR | lumiplan tignes | 22 % | no |

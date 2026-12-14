@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "minShare": 75,
  "areas": {
   "4-vallees-verbier-la-tzoumaz-nendaz-veys-ch": {
@@ -11,6 +11,18 @@
     {
      "provider": "infosnow",
      "pid": 36
+    }
+   ]
+  },
+  "abondance-fr": {
+   "name": "Abondance",
+   "country": "FR",
+   "share": 88,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "abondance"
     }
    ]
   },
@@ -59,6 +71,18 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/bad_kleinkirchheim"
+    }
+   ]
+  },
+  "balme-vallorcine-fr": {
+   "name": "Balme - Vallorcine",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "chamonix"
     }
    ]
   },
@@ -122,6 +146,18 @@
     }
    ]
   },
+  "chaserrugg-alt-st-johann-ch": {
+   "name": "Chäserrugg-Alt St. Johann",
+   "country": "CH",
+   "share": 100,
+   "bron": "infosnow.ch",
+   "sources": [
+    {
+     "provider": "infosnow",
+     "pid": 154
+    }
+   ]
+  },
   "chastreix-sancy-fr": {
    "name": "Chastreix-Sancy",
    "country": "FR",
@@ -173,7 +209,7 @@
   "devoluy-fr": {
    "name": "Dévoluy",
    "country": "FR",
-   "share": 90,
+   "share": 85,
    "bron": "lumiplan.pro",
    "sources": [
     {
@@ -185,24 +221,12 @@
   "drei-zinnen-tre-cime-drei-zinnen-tre-cim-it": {
    "name": "Drei Zinnen - Tre Cime, Drei Zinnen, Tre Cime",
    "country": "IT",
-   "share": 89,
+   "share": 90,
    "bron": "intermaps.com",
    "sources": [
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/drei_zinnen"
-    }
-   ]
-  },
-  "dreilandereck-arnoldstein-at": {
-   "name": "Dreiländereck - Arnoldstein",
-   "country": "AT",
-   "share": 86,
-   "bron": "intermaps.com",
-   "sources": [
-    {
-     "provider": "intermaps",
-     "project": "https://winter.intermaps.com/dreilaendereck"
     }
    ]
   },
@@ -318,6 +342,18 @@
     }
    ]
   },
+  "galibier-thabor-fr": {
+   "name": "Galibier-Thabor",
+   "country": "FR",
+   "share": 90,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "galibier-thabor"
+    }
+   ]
+  },
   "galtur-at": {
    "name": "Galtür",
    "country": "AT",
@@ -366,18 +402,6 @@
     }
    ]
   },
-  "glacier-3000-ch": {
-   "name": "Glacier 3000",
-   "country": "CH",
-   "share": 100,
-   "bron": "intermaps.com",
-   "sources": [
-    {
-     "provider": "intermaps",
-     "project": "https://winter.intermaps.com/gstaad"
-    }
-   ]
-  },
   "gletscher-skigebiet-zugspitze-ski-resort-de": {
    "name": "Gletscher-Skigebiet Zugspitze, Ski resort Zugspitze",
    "country": "DE",
@@ -411,18 +435,6 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/golm"
-    }
-   ]
-  },
-  "gourette-fr": {
-   "name": "Gourette",
-   "country": "FR",
-   "share": 100,
-   "bron": "lumiplan.pro",
-   "sources": [
-    {
-     "provider": "lumiplan",
-     "station": "gourette"
     }
    ]
   },
@@ -570,6 +582,18 @@
     }
    ]
   },
+  "hornerbahn-bolsterlang-de": {
+   "name": "Hörnerbahn Bolsterlang",
+   "country": "DE",
+   "share": 83,
+   "bron": "intermaps.com",
+   "sources": [
+    {
+     "provider": "intermaps",
+     "project": "https://winter.intermaps.com/hoernerbahn"
+    }
+   ]
+  },
   "isola-2000-fr": {
    "name": "Isola 2000",
    "country": "FR",
@@ -692,6 +716,18 @@
     }
    ]
   },
+  "la-plagne-fr": {
+   "name": "La Plagne",
+   "country": "FR",
+   "share": 96,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "la-plagne"
+    }
+   ]
+  },
   "lachtal-at": {
    "name": "Lachtal",
    "country": "AT",
@@ -752,6 +788,18 @@
     }
    ]
   },
+  "les-angles-els-angles-fr": {
+   "name": "Les Angles, Els Angles",
+   "country": "FR",
+   "share": 88,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "les-angles"
+    }
+   ]
+  },
   "les-arcs-fr": {
    "name": "Les Arcs",
    "country": "FR",
@@ -761,18 +809,6 @@
     {
      "provider": "lumiplan",
      "station": "les-arcs"
-    }
-   ]
-  },
-  "les-houches-saint-gervais-fr": {
-   "name": "Les Houches - Saint-Gervais",
-   "country": "FR",
-   "share": 93,
-   "bron": "lumiplan.pro",
-   "sources": [
-    {
-     "provider": "lumiplan",
-     "station": "chamonix"
     }
    ]
   },
@@ -1052,18 +1088,6 @@
     }
    ]
   },
-  "puy-saint-vincent-fr": {
-   "name": "Puy-Saint-Vincent",
-   "country": "FR",
-   "share": 100,
-   "bron": "lumiplan.pro",
-   "sources": [
-    {
-     "provider": "lumiplan",
-     "station": "puy-saint-vincent"
-    }
-   ]
-  },
   "queyras-molines-saint-veran-fr": {
    "name": "Queyras - Molines/Saint-Véran",
    "country": "FR",
@@ -1145,6 +1169,22 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/alpin_card"
+    }
+   ]
+  },
+  "schonried-saanenmoser-zweisimmen-st-step-ch": {
+   "name": "Schönried - Saanenmöser - Zweisimmen - St. Stephan",
+   "country": "CH",
+   "share": 100,
+   "bron": "intermaps.com, infosnow.ch",
+   "sources": [
+    {
+     "provider": "intermaps",
+     "project": "https://winter.intermaps.com/gstaad"
+    },
+    {
+     "provider": "infosnow",
+     "pid": 39
     }
    ]
   },
@@ -1251,7 +1291,7 @@
   "skigebiet-steinplatte-winklmoosalm-at": {
    "name": "Skigebiet Steinplatte Winklmoosalm",
    "country": "AT",
-   "share": 79,
+   "share": 85,
    "bron": "steinplatte.tirol",
    "sources": [
     {
@@ -1303,7 +1343,7 @@
   "sonnenkopf-at": {
    "name": "Sonnenkopf",
    "country": "AT",
-   "share": 90,
+   "share": 100,
    "bron": "intermaps.com",
    "sources": [
     {
@@ -1441,18 +1481,6 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/weisssee_gletscherwelt"
-    }
-   ]
-  },
-  "wildhaus-ch": {
-   "name": "Wildhaus",
-   "country": "CH",
-   "share": 100,
-   "bron": "infosnow.ch",
-   "sources": [
-    {
-     "provider": "infosnow",
-     "pid": 154
     }
    ]
   },
