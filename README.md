@@ -488,6 +488,11 @@ The parsers are in `tools/lib/liftstatus-providers.mjs`.
   05:00 to 18:00 UTC, and then starts the next run itself (`workflow_dispatch` with its own
   token); a newer run cancels an older one, and a schedule every 3 hours restarts the chain if
   it ever stops. A push to another branch that changes the script or workflow fetches once.
+- **On the map:** a lift that today's status says is closed has its code on muted red and its
+  line grey and dashed (standing still; red would read as a red piste), on the area map, along a
+  route and on the station list's map (`liftClosedNow`, `liftLineStyle` in `map.js`). It takes
+  no room, and changes as soon as a newer status comes in (`restyleClosedLifts`). A status from
+  an earlier day marks nothing.
 - **In the app:** the app reads the file from `raw.githubusercontent.com` (the repository is
   public). It matches the names to the area's lifts with `liftmatch.js`, refreshes every 5
   minutes, and keeps the last status on the phone for offline use. Names are compared without

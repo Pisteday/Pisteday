@@ -21,6 +21,33 @@
 
 const MAP_COLOURS = { groen: '#22a050', blauw: '#1e6fd9', rood: '#d63b2f', zwart: '#1d1d1f', skiroute: '#e08a00' };
 const MAP_LIFT_COLOUR = '#1a3a5c';
+const MAP_CLOSED_COLOUR = '#8d99a6'; // a closed lift: its line grey and dashed (standing still; red would read as a red piste), its code on red
+
+// Closed right now, by today's lift status (a status from an earlier day says
+// nothing about today: then no lift is marked).
+function liftClosedNow(nr) {
+  return typeof liftStatus === 'function' && liftStatus(nr)?.open === false && !liftStatusStale();
+}
+
+// A lift line's style: as given, or grey and dashed while the lift is closed.
+function liftLineStyle(nr, base) {
+  return liftClosedNow(nr) ? { ...base, color: MAP_CLOSED_COLOUR, dashArray: '5 5' } : { ...base, dashArray: null };
+}
+
+// The lift lines on the maps, to restyle when a new lift status comes in.
+let routeLiftLines = [], pickerLiftLines = [];
+
+// New lift status: lines, codes and the route on screen take it at once.
+function restyleClosedLifts() {
+  [...routeLiftLines, ...pickerLiftLines].forEach(x => x.line.setStyle(liftLineStyle(x.nr, x.base)));
+  document.querySelectorAll('.map-lift[data-lift]').forEach(el => el.classList.toggle('is-closed', liftClosedNow(el.dataset.lift)));
+  if (typeof routeMapPieces !== 'undefined' && routeMapPieces?.length) styleRoute();
+}
+
+// The data a lift's code carries on the map, so it can be marked closed
+function liftTagAttrs(nr) {
+  return `data-lift="${escapeHtml(nr)}"`;
+}
 const MAP_DONE_COLOUR = '#a3afbd';
 const MAP_LINK_COLOUR = '#6a7d92';
 const MAP_FOCUS_STEPS = 4;      // the step you are at and the next three
@@ -420,7 +447,7 @@ function stepTagHtml(piece) {
   const e = piece.edge;
   if (piece.kind === 'lunch') return `<span class="map-tag map-lunch">${ICONS.restaurant}</span>`;
   if (piece.kind === 'lift') {
-    return `<span class="map-tag map-lift">${escapeHtml(liftCode(e.liftNr) || shortName(e.name) || '▲')}</span>`;
+    return `<span class="map-tag map-lift${liftClosedNow(e.liftNr) ? ' is-closed' : ''}" ${liftTagAttrs(e.liftNr)}>${escapeHtml(liftCode(e.liftNr) || shortName(e.name) || '▲')}</span>`;
   }
   if (e.pisteNr) {
     const own = hasOwnNumber(e.pisteNr);
@@ -487,6 +514,7 @@ async function renderRouteMap(el, path, done = 0, opts = {}) {
   routeArrowLayer = L.layerGroup().addTo(routeMap);
   routeMapLabels = [];
   routeMapMarkers = [];
+  routeLiftLines = [];
   const renderer = L.canvas({ padding: 0.5 });
 
   // The whole area: faint behind a route; without one (the Map tab before
@@ -519,16 +547,19 @@ async function renderRouteMap(el, path, done = 0, opts = {}) {
   });
   (currentArea?.liften || []).forEach(l => {
     if (!l.coordOnder || !l.coordBoven) return;
-    const name = [liftCode(l.liftNr), l.naam].filter(Boolean).join(' ');
-    L.polyline([l.coordOnder, l.coordBoven], overview
+    const closed = liftClosedNow(l.liftNr);
+    const name = [liftCode(l.liftNr), l.naam].filter(Boolean).join(' ') + (closed ? ' · closed' : '');
+    const base = overview
       ? { renderer, color: MAP_LIFT_COLOUR, weight: 2, opacity: 0.85 }
-      : { renderer, color: '#8a99ab', weight: 1.5, opacity: 0.3 })
+      : { renderer, color: '#8a99ab', weight: 1.5, opacity: 0.3 };
+    const line = L.polyline([l.coordOnder, l.coordBoven], liftLineStyle(l.liftNr, base))
       .bindPopup(escapeHtml(name)).addTo(routeMapLayer);
+    routeLiftLines.push({ nr: l.liftNr, line, base });
     if (overview) {
       // Its code and name halfway up, as on the signs
       const code = liftCode(l.liftNr);
       // (the name only once zoomed in, see showLiftNames; a lift without a code always has it)
-      const html = `<span class="map-tag map-lift map-lift-named">${code ? `<b>${escapeHtml(code)}</b>` : ''}${l.naam ? `<span class="${code ? 'lift-name' : ''}"> ${escapeHtml(shortName(l.naam, 16))}</span>` : ''}</span>`;
+      const html = `<span class="map-tag map-lift map-lift-named${closed ? ' is-closed' : ''}" ${liftTagAttrs(l.liftNr)}>${code ? `<b>${escapeHtml(code)}</b>` : ''}${l.naam ? `<span class="${code ? 'lift-name' : ''}"> ${escapeHtml(shortName(l.naam, 16))}</span>` : ''}</span>`;
       const marker = labelMarker(halfway([l.coordOnder, l.coordBoven]), html, true).bindPopup(escapeHtml(name)).addTo(routeMapLayer);
       routeMapLabels.push({ marker, rank: () => 5 });
     }
@@ -657,7 +688,9 @@ function styleRoute() {
     if (!piece.line) return;
     const state = pieceState(piece);
     const lift = piece.kind === 'lift';
+    const closedLift = lift && state !== 'done' && liftClosedNow(piece.edge.liftNr);
     const colour = state === 'done' ? MAP_DONE_COLOUR
+      : closedLift ? MAP_CLOSED_COLOUR
       : lift ? MAP_LIFT_COLOUR
       : piece.edge.pisteNr ? pisteColourOf(piece.edge.pisteNr) : MAP_LINK_COLOUR;
     // Only the step you are at stands out: thick and on top. The next steps
@@ -673,7 +706,7 @@ function styleRoute() {
       piece.line.setStyle({ color: state === 'done' ? MAP_DONE_COLOUR : MAP_LINK_COLOUR, weight: 3, opacity: 0.9 * opacity, dashArray: '2 6' });
     } else {
       piece.casing.setStyle({ weight: weight + (current ? (lift ? 4 : 6) : 3), opacity: state === 'done' ? 0 : 0.95 * opacity });
-      piece.line.setStyle({ color: colour, weight, opacity, dashArray: piece.kind === 'link' ? '6 8' : null });
+      piece.line.setStyle({ color: colour, weight, opacity, dashArray: piece.kind === 'link' ? '6 8' : closedLift ? '5 5' : null });
     }
     (piece.dots || []).forEach(d => d.setStyle({ color: state === 'done' ? MAP_DONE_COLOUR : MAP_LIFT_COLOUR, opacity, fillOpacity: opacity }));
   });
@@ -969,6 +1002,7 @@ async function renderPickerMap(el, kind, { onLift, onPlace, liftCard, placeCard,
   }
   pickerLayer?.remove();
   pickerLayer = L.layerGroup().addTo(pickerMap);
+  pickerLiftLines = [];
   pickerLabels = [];
   pickerTapNear = null;
   const renderer = L.canvas({ padding: 0.5, tolerance: 12 }); // lines easy to hit with a finger
@@ -999,10 +1033,12 @@ async function renderPickerMap(el, kind, { onLift, onPlace, liftCard, placeCard,
     L.polyline(pts, { renderer, color: '#fff', weight: 8, opacity: dim ? 0.5 : 0.9, interactive: false }).addTo(pickerLayer);
     // While places are picked the lifts are only for orientation: not
     // tappable, so a tap near a place never picks a lift by mistake.
-    const line = L.polyline(pts, { renderer, color: MAP_LIFT_COLOUR, weight: 4, opacity: dim ? 0.45 : 1, interactive: !dim }).addTo(pickerLayer);
+    const base = { renderer, color: MAP_LIFT_COLOUR, weight: 4, opacity: dim ? 0.45 : 1, interactive: !dim };
+    const line = L.polyline(pts, liftLineStyle(lift.nr, base)).addTo(pickerLayer);
+    pickerLiftLines.push({ nr: lift.nr, line, base });
     pts.forEach(p => L.circleMarker(p, { renderer, radius: 4, color: MAP_LIFT_COLOUR, weight: 2, fillColor: '#fff', fillOpacity: 1, opacity: dim ? 0.45 : 1, interactive: false }).addTo(pickerLayer));
     // Its code in every list, for orientation; tappable only among the lifts.
-    const tag = labelMarker(halfway(pts), `<span class="map-tag map-lift${dim ? ' is-dim' : ''}">${escapeHtml(liftCode(lift.nr) || shortName(lift.name, 12))}</span>`, !dim)
+    const tag = labelMarker(halfway(pts), `<span class="map-tag map-lift${dim ? ' is-dim' : ''}${liftClosedNow(lift.nr) ? ' is-closed' : ''}" ${liftTagAttrs(lift.nr)}>${escapeHtml(liftCode(lift.nr) || shortName(lift.name, 12))}</span>`, !dim)
       .addTo(pickerLayer);
     pickerLabels.push({ marker: tag, rank: () => dim ? 6 : 2 });
     if (dim) return;
