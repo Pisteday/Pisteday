@@ -3,8 +3,8 @@
 //
 //   node tools/liftstatus-europe.mjs [--sources data/liftstatus/sources.json] [--out liftstatus-data]
 //
-// Runs every 30 minutes during the day in GitHub Actions
-// (.github/workflows/liftstatus-europe.yml), which publishes <out> as the
+// Runs every 30 minutes during the day in GitHub Actions (a run that keeps
+// going and restarts itself: .github/workflows/liftstatus-europe.yml), which publishes <out> as the
 // single commit of the `liftstatus` branch; the app reads the files from
 // there (raw.githubusercontent.com), so main and the site are not touched.
 //
@@ -16,6 +16,9 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { readSource, sourceLabel } from './lib/liftstatus-providers.mjs';
+
+// The same lift's name from two sources: case and spacing aside
+const liftKey = name => String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) =>
   a.startsWith('--') ? [...acc, [a.slice(2), all[i + 1]?.startsWith('--') ? true : all[i + 1] ?? true]] : acc, []));
@@ -42,7 +45,12 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     const errors = [];
     for (const source of area.sources) {
       try {
-        lifts.push(...(await readSource(source)).lifts);
+        // An area made of several provider projects that overlap (Ischgl and
+        // Samnaun each list the whole Silvretta Arena): a lift an earlier
+        // source of the area already gave is left out. Lifts of one source
+        // are all kept, even two with the same name (two lifts can share one).
+        const earlier = new Set(lifts.map(l => liftKey(l.n)));
+        lifts.push(...(await readSource(source)).lifts.filter(l => !earlier.has(liftKey(l.n))));
       } catch (err) {
         errors.push(`${sourceLabel(source)}: ${err.message}`);
       }

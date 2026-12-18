@@ -480,7 +480,14 @@ The parsers are in `tools/lib/liftstatus-providers.mjs`.
   `tools/liftstatus-europe.mjs` writes one file per area with the provider's own lift names,
   open or closed and, where known, the hours. The files are published as the single commit of
   the `liftstatus` branch, replaced on every run, so main and the site are not touched. When
-  a source cannot be read, the area keeps its previous file and time.
+  a source cannot be read, the area keeps its previous file and time. An area made of several
+  provider projects that overlap (Ischgl and Samnaun both list the whole Silvretta Arena) keeps
+  each lift once: a lift an earlier source already gave is left out; two lifts of one source
+  with the same name both stay. GitHub's own schedule started the workflow only once or twice a
+  day, hours late, so a run keeps going for almost six hours, fetching every 30 minutes from
+  05:00 to 18:00 UTC, and then starts the next run itself (`workflow_dispatch` with its own
+  token); a newer run cancels an older one, and a schedule every 3 hours restarts the chain if
+  it ever stops. A push to another branch that changes the script or workflow fetches once.
 - **In the app:** the app reads the file from `raw.githubusercontent.com` (the repository is
   public). It matches the names to the area's lifts with `liftmatch.js`, refreshes every 5
   minutes, and keeps the last status on the phone for offline use. Names are compared without
