@@ -2484,6 +2484,11 @@ select.day-input {
   font-size: 0.72rem;
 }
 
+/* A lift closed right now (today's lift status): its code on muted red, its line grey and dashed (map.js) */
+.map-lift.is-closed {
+  background: #b3423a;
+}
+
 /* A piste: its number in a circle of its colour */
 .map-piste {
   min-width: 24px;

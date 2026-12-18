@@ -2528,6 +2528,7 @@ function redrawLiftStatus() {
   if (document.getElementById('sheet').style.display !== 'none') renderSheet();
   if (document.getElementById('result').classList.contains('visible') && selected.from && selected.to) planRoute({ silent: true });
   if (document.getElementById('day-result').classList.contains('visible') && dayOptions.length) renderDayOption(dayShown);
+  if (typeof restyleClosedLifts === 'function') restyleClosedLifts(); // closed lifts on the maps
 }
 
 // Keep it fresh while the app is open on the mountain.
