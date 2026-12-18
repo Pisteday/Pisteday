@@ -1,16 +1,25 @@
-# Every 30 minutes during the day: the live lift status of every European
-# ski area with a source (data/liftstatus/sources.json), fetched by
-# tools/liftstatus-europe.mjs and published as the single commit of the
-# `liftstatus` branch (force-pushed, so it never grows). The app reads the
-# files from there; main and the site are not touched.
+# The live lift status of every European ski area with a source
+# (data/liftstatus/sources.json), fetched by tools/liftstatus-europe.mjs and
+# published as the single commit of the `liftstatus` branch (force-pushed, so
+# it never grows). The app reads the files from there; main and the site are
+# not touched.
 #
-# Runs by hand too (Actions → "European lift status" → Run workflow), and on
-# a push to another branch that changes the script or this workflow.
+# Every 30 minutes during the day (05:00–18:00 UTC). GitHub's own schedule
+# turned out to start a run only once or twice a day, hours late, so a run
+# does not wait for it: it keeps going for almost six hours (the most a job
+# may run), fetching every 30 minutes during the day, and then starts the
+# next run itself (workflow_dispatch with the run's own token, which GitHub
+# allows). One run at a time: a newer one cancels the older (concurrency).
+# The schedule stays as a safety net: it restarts the chain if it ever breaks.
+#
+# Runs by hand too (Actions → "European lift status" → Run workflow). On a push
+# to another branch that changes the script or this workflow it fetches once,
+# to try the change, and does not go on.
 name: European lift status
 
 on:
   schedule:
-    - cron: '7,37 5-17 * * *'   # 06:07–18:37 CET, 07:07–19:37 CEST
+    - cron: '7 */3 * * *'   # a safety net, every 3 hours: restarts the chain if it stopped
   workflow_dispatch:
   push:
     branches-ignore: [main, liftstatus]
@@ -20,16 +29,23 @@ on:
       - .github/workflows/liftstatus-europe.yml
 
 permissions:
-  contents: write
+  contents: write   # the liftstatus branch
+  actions: write    # start the next run
 
 concurrency:
-  group: liftstatus-europe
-  cancel-in-progress: false
+  group: liftstatus-europe-${{ github.ref }}
+  cancel-in-progress: true   # the newest run carries on; it fetches straight away
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 355
+    env:
+      # how long this run goes on: once for a push, almost six hours otherwise
+      KEEP_GOING_MIN: ${{ github.event_name == 'push' && '0' || '340' }}
+      EVERY_MIN: 30
+      DAY_FROM_UTC: 5    # fetch from 05:00 …
+      DAY_TO_UTC: 18     # … until 18:00 UTC (06:00–19:00 CET)
     steps:
       - uses: actions/checkout@v4
 
@@ -45,20 +61,40 @@ jobs:
           git fetch --depth 1 origin liftstatus && git worktree add liftstatus-data origin/liftstatus || mkdir -p liftstatus-data
           rm -rf liftstatus-data/.git
 
-      - name: Fetch the lift status
-        run: node tools/liftstatus-europe.mjs --sources data/liftstatus/sources.json --out liftstatus-data
-
-      - name: Publish to the liftstatus branch
+      - name: Fetch and publish, every 30 minutes during the day
+        env:
+          PUSH_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
-          cd liftstatus-data
-          cat > README.md <<'EOF'
-          Live lift status of the European ski areas, written every 30 minutes
-          during the day by .github/workflows/liftstatus-europe.yml on main.
-          This branch is one commit, replaced on every run.
-          EOF
-          git init -q -b liftstatus
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Lift status $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" liftstatus
+          publish() {
+            ( cd liftstatus-data
+              printf '%s\n' 'Live lift status of the European ski areas, written every 30 minutes' \
+                'during the day by .github/workflows/liftstatus-europe.yml on main.' \
+                'This branch is one commit, replaced on every run.' > README.md
+              rm -rf .git
+              git init -q -b liftstatus
+              git config user.name  "github-actions[bot]"
+              git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+              git add -A
+              git commit -q -m "Lift status $(date -u +%Y-%m-%dT%H:%MZ)"
+              git push -q -f "$PUSH_URL" liftstatus
+              rm -rf .git )
+          }
+          start=$(date +%s)
+          first=1
+          while :; do
+            hour=$((10#$(date -u +%H)))
+            if [ "$first" = 1 ] || { [ "$hour" -ge "$DAY_FROM_UTC" ] && [ "$hour" -lt "$DAY_TO_UTC" ]; }; then
+              node tools/liftstatus-europe.mjs --sources data/liftstatus/sources.json --out liftstatus-data \
+                && publish || echo "::warning::this round failed; the next one tries again"
+            fi
+            first=0
+            left=$(( start + KEEP_GOING_MIN * 60 - $(date +%s) ))
+            [ "$left" -gt $(( EVERY_MIN * 60 )) ] || break
+            sleep $(( EVERY_MIN * 60 ))
+          done
+
+      - name: Start the next run
+        if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/liftstatus-europe.yml/dispatches" -f ref=main
