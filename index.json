@@ -1,0 +1,620 @@
+{
+ "updated": "2026-12-19T17:55:46.199Z",
+ "areas": {
+  "abondance-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 3,
+   "lifts": 9
+  },
+  "aussois-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 7
+  },
+  "annaberg-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 6
+  },
+  "balme-vallorcine-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 2,
+   "lifts": 35
+  },
+  "arosa-lenzerheide-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 20,
+   "lifts": 47
+  },
+  "bergeralm-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 7
+  },
+  "berwang-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 11,
+   "lifts": 13
+  },
+  "4-vallees-verbier-la-tzoumaz-nendaz-veys-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 1,
+   "lifts": 69
+  },
+  "bad-kleinkirchheim-at-2": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 23,
+   "lifts": 23
+  },
+  "bonneval-sur-arc-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 10,
+   "lifts": 10
+  },
+  "braunwald-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 7,
+   "lifts": 7
+  },
+  "brandnertal-brand-burserberg-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 10,
+   "lifts": 15
+  },
+  "confin-san-bernardino-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 3,
+   "lifts": 11
+  },
+  "damuls-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 25,
+   "lifts": 28
+  },
+  "courchevel-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 3,
+   "lifts": 57
+  },
+  "devoluy-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 19
+  },
+  "drei-zinnen-tre-cime-drei-zinnen-tre-cim-it": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 28,
+   "lifts": 30
+  },
+  "chaserrugg-alt-st-johann-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 16,
+   "lifts": 16
+  },
+  "engelberg-titlis-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 4,
+   "lifts": 24
+  },
+  "chastreix-sancy-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 8
+  },
+  "espace-diamant-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 77
+  },
+  "feldberg-de": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 4,
+   "lifts": 16
+  },
+  "espace-liberte-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 14,
+   "lifts": 182
+  },
+  "formigueres-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 6
+  },
+  "foret-blanche-vars-risoul-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 34
+  },
+  "forni-di-sopra-it": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 8
+  },
+  "galibier-thabor-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 30
+  },
+  "galtur-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 8,
+   "lifts": 9
+  },
+  "gargellen-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 7,
+   "lifts": 8
+  },
+  "gerlitzen-alpe-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 21,
+   "lifts": 21
+  },
+  "flumserberg-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 16,
+   "lifts": 17
+  },
+  "gletscher-skigebiet-zugspitze-ski-resort-de": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 7
+  },
+  "glungezer-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 4,
+   "lifts": 6
+  },
+  "golm-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 9
+  },
+  "grand-tourmalet-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 5,
+   "lifts": 29
+  },
+  "grachen-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 7,
+   "lifts": 12
+  },
+  "grebenzen-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 5,
+   "lifts": 8
+  },
+  "grossglockner-heiligenblut-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 10,
+   "lifts": 12
+  },
+  "gavarnie-gedre-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 8
+  },
+  "font-d-urle-chaud-clapier-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 11
+  },
+  "hoch-ybrig-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 11,
+   "lifts": 11
+  },
+  "hochkar-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 5,
+   "lifts": 8
+  },
+  "hochkossen-unterberghorn-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 10,
+   "lifts": 11
+  },
+  "hochrindl-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 4,
+   "lifts": 7
+  },
+  "hochzeiger-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 9
+  },
+  "hornerbahn-bolsterlang-de": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 2,
+   "lifts": 5
+  },
+  "isola-2000-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 1,
+   "lifts": 18
+  },
+  "kals-matrei-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 13,
+   "lifts": 18
+  },
+  "hintertuxer-gletscher-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 19,
+   "lifts": 22
+  },
+  "kappl-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 16,
+   "lifts": 20
+  },
+  "katschberg-aineck-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 13,
+   "lifts": 16
+  },
+  "kaprun-kitzsteinhorn-maiskogel-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 19,
+   "lifts": 23
+  },
+  "klippitztorl-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 5,
+   "lifts": 6
+  },
+  "kronplatz-plan-de-corones-kronplatz-plan-it": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 32,
+   "lifts": 32
+  },
+  "kuhtai-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 26,
+   "lifts": 27
+  },
+  "kitzski": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 51,
+   "lifts": 59
+  },
+  "la-plagne-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 77
+  },
+  "hochzillertal-hochfugen-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 37,
+   "lifts": 47
+  },
+  "lauchernalp-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 5,
+   "lifts": 5
+  },
+  "lachtal-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 10
+  },
+  "le-lioran-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 17
+  },
+  "grandvalira-ad": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 30,
+   "lifts": 62
+  },
+  "lelex-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 19
+  },
+  "les-arcs-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 8,
+   "lifts": 52
+  },
+  "les-menuires-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 2,
+   "lifts": 31
+  },
+  "lech-zurs-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 78,
+   "lifts": 85
+  },
+  "loser-altaussee-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 8,
+   "lifts": 10
+  },
+  "la-norma-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 13
+  },
+  "luz-ardiden-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 5,
+   "lifts": 9
+  },
+  "malbun-li": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 1,
+   "lifts": 2
+  },
+  "megeve-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 2,
+   "lifts": 100
+  },
+  "leukerbad-torrent-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 12
+  },
+  "meribel-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 1,
+   "lifts": 41
+  },
+  "metabief-mont-d-or-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 12
+  },
+  "les-angles-els-angles-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 23
+  },
+  "molltaler-gletscher-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 2,
+   "lifts": 9
+  },
+  "nassfeld-mokrine-it": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 23,
+   "lifts": 31
+  },
+  "nauders-bergkastel-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 17,
+   "lifts": 22
+  },
+  "obergurgl-hochgurgl-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 26
+  },
+  "ofterschwang-gunzesried-de": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 5,
+   "lifts": 7
+  },
+  "obertauern-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 25,
+   "lifts": 26
+  },
+  "montagnes-de-lans-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 11
+  },
+  "orelle-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 6
+  },
+  "passo-stelvio-stilfserjoch-it": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 6
+  },
+  "piancavallo-it": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 4,
+   "lifts": 14
+  },
+  "peyragudes-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 19
+  },
+  "pitztaler-gletscher-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 11,
+   "lifts": 13
+  },
+  "planneralm-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 6
+  },
+  "porte-puymorens-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 2,
+   "lifts": 10
+  },
+  "ramsau-am-dachstein-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 9
+  },
+  "ratschings-jaufen-it": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 7,
+   "lifts": 8
+  },
+  "reiteralm-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 69,
+   "lifts": 82
+  },
+  "saas-fee-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 16,
+   "lifts": 23
+  },
+  "saas-grund-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 29,
+   "lifts": 40
+  },
+  "schmittenhohe-zell-am-see-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 110,
+   "lifts": 120
+  },
+  "pizol-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 8,
+   "lifts": 12
+  },
+  "sillian-hochpustertal-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 7,
+   "lifts": 8
+  },
+  "silvretta-montafon-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 58,
+   "lifts": 76
+  },
+  "ski-gastein-schlossalm-angertal-stubnerk-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 46,
+   "lifts": 59
+  },
+  "silvretta-arena-ischgl-samnaun-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 44,
+   "lifts": 46
+  },
+  "skigebiet-garmisch-classic-de": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 14,
+   "lifts": 19
+  },
+  "skigebiet-oberwiesenthal-de": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 6,
+   "lifts": 7
+  },
+  "skigebiet-petzen-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 3,
+   "lifts": 6
+  },
+  "skigebiet-spitzingsee-tegernsee-de": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 7,
+   "lifts": 11
+  },
+  "skiliftkarussell-winterberg-de-2": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 20,
+   "lifts": 42
+  },
+  "skiregion-dachstein-west-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 21,
+   "lifts": 21
+  },
+  "skigebiet-steinplatte-winklmoosalm-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 11,
+   "lifts": 14
+  },
+  "skiwelt-wilder-kaiser-brixental-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 76,
+   "lifts": 83
+  },
+  "sonnenkopf-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 8,
+   "lifts": 10
+  },
+  "station-du-col-de-rousset-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 11
+  },
+  "stubaier-gletscher-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 25
+  },
+  "sudelfeld-bayrischzell-de": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 11,
+   "lifts": 13
+  },
+  "tarvisio-tarvis-it": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 5,
+   "lifts": 13
+  },
+  "tauplitz-bad-mitterndorf-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 15,
+   "lifts": 17
+  },
+  "turracher-hohe-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 14,
+   "lifts": 16
+  },
+  "venet-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 5,
+   "lifts": 7
+  },
+  "valfrejus-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 0,
+   "lifts": 9
+  },
+  "weinebene-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 7,
+   "lifts": 8
+  },
+  "wagrain-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 87,
+   "lifts": 96
+  },
+  "weisssee-gletscherwelt-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 4,
+   "lifts": 7
+  },
+  "queyras-molines-saint-veran-fr": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 18,
+   "lifts": 31
+  },
+  "schonried-saanenmoser-zweisimmen-st-step-ch": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 48,
+   "lifts": 74
+  },
+  "zillertal-arena-at": {
+   "sourceUpdate": "2026-12-19T17:55:46.199Z",
+   "open": 157,
+   "lifts": 182
+  }
+ }
+}
