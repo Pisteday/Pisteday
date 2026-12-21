@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "minShare": 75,
  "areas": {
   "4-vallees-verbier-la-tzoumaz-nendaz-veys-ch": {
@@ -23,6 +23,30 @@
     {
      "provider": "lumiplan",
      "station": "abondance"
+    }
+   ]
+  },
+  "albiez-montrond-fr": {
+   "name": "Albiez-Montrond",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "albiez-montrond"
+    }
+   ]
+  },
+  "ankogel-mallnitz-at": {
+   "name": "Ankogel Mallnitz",
+   "country": "AT",
+   "share": 100,
+   "bron": "intermaps.com",
+   "sources": [
+    {
+     "provider": "intermaps",
+     "project": "https://winter.intermaps.com/ankogel"
     }
    ]
   },
@@ -98,6 +122,18 @@
     }
    ]
   },
+  "bernex-fr": {
+   "name": "Bernex",
+   "country": "FR",
+   "share": 90,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "bernex"
+    }
+   ]
+  },
   "berwang-at": {
    "name": "Berwang",
    "country": "AT",
@@ -146,6 +182,18 @@
     }
    ]
   },
+  "champery-les-crosets-champoussin-morgins-ch": {
+   "name": "Champéry – Les Crosets – Champoussin – Morgins",
+   "country": "CH",
+   "share": 97,
+   "bron": "intermaps.com",
+   "sources": [
+    {
+     "provider": "intermaps",
+     "project": "https://winter.intermaps.com/portes_du_soleil"
+    }
+   ]
+  },
   "chaserrugg-alt-st-johann-ch": {
    "name": "Chäserrugg-Alt St. Johann",
    "country": "CH",
@@ -185,7 +233,7 @@
   "courchevel-fr": {
    "name": "Courchevel",
    "country": "FR",
-   "share": 96,
+   "share": 90,
    "bron": "lumiplan.pro",
    "sources": [
     {
@@ -209,7 +257,7 @@
   "devoluy-fr": {
    "name": "Dévoluy",
    "country": "FR",
-   "share": 85,
+   "share": 94,
    "bron": "lumiplan.pro",
    "sources": [
     {
@@ -245,24 +293,12 @@
   "espace-diamant-fr": {
    "name": "Espace Diamant",
    "country": "FR",
-   "share": 80,
+   "share": 97,
    "bron": "lumiplan.pro",
    "sources": [
     {
      "provider": "lumiplan",
      "station": "espace-diamant"
-    }
-   ]
-  },
-  "espace-liberte-fr": {
-   "name": "Espace Liberté",
-   "country": "FR",
-   "share": 92,
-   "bron": "intermaps.com",
-   "sources": [
-    {
-     "provider": "intermaps",
-     "project": "https://winter.intermaps.com/portes_du_soleil"
     }
    ]
   },
@@ -597,7 +633,7 @@
   "isola-2000-fr": {
    "name": "Isola 2000",
    "country": "FR",
-   "share": 100,
+   "share": 94,
    "bron": "lumiplan.pro",
    "sources": [
     {
@@ -803,7 +839,7 @@
   "les-arcs-fr": {
    "name": "Les Arcs",
    "country": "FR",
-   "share": 89,
+   "share": 91,
    "bron": "lumiplan.pro",
    "sources": [
     {
@@ -887,7 +923,7 @@
   "meribel-fr": {
    "name": "Méribel",
    "country": "FR",
-   "share": 90,
+   "share": 95,
    "bron": "lumiplan.pro",
    "sources": [
     {
@@ -923,7 +959,7 @@
   "montagnes-de-lans-fr": {
    "name": "Montagnes de Lans",
    "country": "FR",
-   "share": 100,
+   "share": 92,
    "bron": "lumiplan.pro",
    "sources": [
     {
@@ -1085,6 +1121,30 @@
     {
      "provider": "lumiplan",
      "station": "porte-puymorens"
+    }
+   ]
+  },
+  "praz-de-lys-sommand-fr": {
+   "name": "Praz de Lys Sommand",
+   "country": "FR",
+   "share": 95,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "praz-lys-sommand"
+    }
+   ]
+  },
+  "puy-saint-vincent-fr": {
+   "name": "Puy-Saint-Vincent",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "puy-saint-vincent"
     }
    ]
   },
@@ -1421,6 +1481,30 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/turracher_hoehe"
+    }
+   ]
+  },
+  "val-d-allos-la-foux-fr": {
+   "name": "Val d'Allos - La Foux",
+   "country": "FR",
+   "share": 80,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "val-d-allos"
+    }
+   ]
+  },
+  "val-louron-fr": {
+   "name": "Val-Louron",
+   "country": "FR",
+   "share": 89,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "val-louron"
     }
    ]
   },
