@@ -557,6 +557,20 @@ How it fits together:
   `20261128000000_keep_payments.sql`). Such rows are seen by nobody but the service role (the
   policy is `auth.uid() = user_id`). `mollie-webhook` still updates their status (a refund, say)
   but grants no pass. Delete them by hand once they are older than 7 years.
+- **Stops on the way** (a route to a destination): **+ Add a stop on the way** under start and
+  destination adds a lift to ride or a place to pass (a hut, a viewpoint), up to five, in the
+  order added (`quickVia`, `addQuickVia`). The route goes through each in turn, one stretch
+  after another (`planQuickPath`); a lift is ridden, from its bottom station to the top. They
+  are kept with a saved or recent route (`inputs.via`).
+- **Recent routes**: every route to a destination that is planned is kept on the phone, per area,
+  the last 8, each once (`pisteday:recent-routes:<area>`, `rememberRecentRoute`); they are under
+  Recent in My routes, and the last one comes back when the app is opened again, even with
+  nothing ticked (`restoreQuickRoute`). Before, the app kept only the route on screen, and
+  brought it back only once a step was ticked.
+- **✎ Change** on a route's progress line, saved or not (`changeOpenRoute`): back to the planner
+  it was made with, filled in; a saved route opens as "Changing <name>" with Update this route.
+- **Searching lifts and places** ignores case, accents and umlauts, typed either way (Hög = Hog =
+  Hoeg, ß = ss), and finds the words in any order ("hog alm" finds "Seealm Hög"; `searchHit`).
 - **Changing a saved route**: the ⋯ beside a saved route in My routes, or its filled ★ while it is open, opens its own
   menu: **Rename**, **Change plan**, **Save as a copy** (of the route on screen) and **Delete this
   route**. **Change plan** opens it in the Plan tab, in the planner it was made with. A **route to a

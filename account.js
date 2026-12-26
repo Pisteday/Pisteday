@@ -445,7 +445,7 @@ function currentQuickRow() {
   return {
     area_id: currentArea.id,
     area_name: currentArea.name,
-    inputs: { kind: 'quick', from: selected.from.id, fromPlace: selected.from.place?.id || null, to: selected.to.id, toPlace: selected.to.place?.id || null },
+    inputs: { kind: 'quick', from: selected.from.id, fromPlace: selected.from.place?.id || null, to: selected.to.id, toPlace: selected.to.place?.id || null, via: quickVia.map(v => v.id) },
     option: 0,
     summary: { kind: 'quick', km: Math.round(km * 10) / 10, from: pointLabel(selected.from), to: pointLabel(selected.to) },
   };
@@ -631,6 +631,7 @@ async function openSavedQuick(day) {
   const inputs = day.inputs || {};
   if (!restorePlace('from', inputs.fromPlace)) restoreStation('from', inputs.from);
   if (!restorePlace('to', inputs.toPlace)) restoreStation('to', inputs.to);
+  setQuickVia(inputs.via);
   setPlanMode('quick');
   clearProgress('quick');
   planRoute({ silent: true });
@@ -756,7 +757,8 @@ let openedQuickId = null; // the saved route to a destination opened (or saved) 
 function shownSavedQuick() {
   const day = openedQuickId && savedDays.find(d => d.id === openedQuickId);
   const inputs = day?.inputs || {};
-  return day && plannerHasRoute('quick') && selected.from?.id === inputs.from && selected.to?.id === inputs.to ? day : null;
+  const sameVia = (inputs.via || []).join('|') === quickVia.map(v => v.id).join('|');
+  return day && plannerHasRoute('quick') && selected.from?.id === inputs.from && selected.to?.id === inputs.to && sameVia ? day : null;
 }
 
 // The saved day on screen (its name is the day's title), or null: none was
