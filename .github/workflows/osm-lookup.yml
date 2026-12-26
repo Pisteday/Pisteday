@@ -1,0 +1,23 @@
+# Temporary: look up "Hög Alm" in OpenStreetMap (tester finding). Removed afterwards.
+name: OSM lookup
+on:
+  push:
+    branches: [tmp-osm-lookup]
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Named places around Hög (Serfaus) and anything called Hög Alm in the Alps
+        run: |
+          q1='[out:json][timeout:60];nwr(46.98,10.50,47.10,10.66)["name"~"h[öo]e?g",i];out tags center;'
+          q2='[out:json][timeout:90];nwr(45.5,5.5,48.5,16.5)["name"~"^h[öo]e?g ?alm",i];out tags center;'
+          for q in "$q1" "$q2"; do
+            curl -s -m 120 -G https://overpass-api.de/api/interpreter --data-urlencode "data=$q" | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)
+          for e in d["elements"]:
+              t=e.get("tags",{}); c=e.get("center",e)
+              print(e["type"], e["id"], "|", t.get("name"), "|", {k:v for k,v in t.items() if k not in ("name","source")}, round(c.get("lat",0),5), round(c.get("lon",0),5))
+          '
+            echo "-----"
+          done
