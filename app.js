@@ -431,6 +431,16 @@ function toggleFavourite(id) {
 
 const fold = text => (text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
+// Searching lifts and places: case, accents and umlauts aside, typed either
+// way (Hög = Hog = Hoeg, ß = ss), and every word of the search somewhere in
+// the name, in any order ("hog alm" finds "Seealm Hög").
+const searchFold = text => fold(text).replace(/ß/g, 'ss').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
+function searchHit(texts, query) {
+  const words = searchFold(query).split(/[\s\-–,./]+/).filter(Boolean);
+  const hay = texts.filter(Boolean).map(searchFold).join(' ');
+  return words.every(w => hay.includes(w));
+}
+
 // How well an area matches the search: 3 name starts with it, 2 a word in
 // the name does, 1 the name, region, village or country contains it.
 function areaMatch(area, query) {
@@ -879,6 +889,71 @@ function renderRoutePicker() {
   star.title = saved ? 'Saved route: rename, copy or delete' : 'Save this route';
 }
 
+// ── Recent routes ────────────────────────────────────────────────────────────
+//
+// Every route to a destination that is planned is kept on the phone, per
+// area: the last 8, newest first, each once (the same start, stops and
+// destination again moves it to the top). They are under Recent in My routes,
+// so a route that was not saved is never lost; the last one also comes back
+// when the app is opened again (restoreQuickRoute).
+
+const RECENT_KEY_PREFIX = 'pisteday:recent-routes:';
+const RECENT_MAX = 8;
+
+function recentRoutes() {
+  try { return JSON.parse(localStorage.getItem(RECENT_KEY_PREFIX + (currentArea?.id || ''))) || []; } catch { return []; }
+}
+
+// The route to a destination as planned now: start, stops and destination
+function quickInputs() {
+  return {
+    from: selected.from?.id, fromPlace: selected.from?.place?.id || null,
+    to: selected.to?.id, toPlace: selected.to?.place?.id || null,
+    via: quickVia.map(v => v.id),
+  };
+}
+const sameQuick = (a, b) => a.from === b.from && a.to === b.to && (a.via || []).join('|') === (b.via || []).join('|');
+
+function rememberRecentRoute() {
+  if (!currentArea || !plannerHasRoute('quick') || document.body.classList.contains('touring')) return; // not the tour's example
+  const km = (lastQuickPath || []).reduce((sum, e) => sum + (e.km || 0), 0);
+  const entry = { ...quickInputs(), title: lastQuickTitle, km: Math.round(km * 10) / 10, at: new Date().toISOString() };
+  const list = [entry, ...recentRoutes().filter(r => !sameQuick(r, entry))].slice(0, RECENT_MAX);
+  try { localStorage.setItem(RECENT_KEY_PREFIX + currentArea.id, JSON.stringify(list)); } catch {}
+}
+
+// Plan a recent route again (fresh, nothing ticked), without moving screens
+function showRecentRoute(entry) {
+  if (!STATIONS[entry.from] || !STATIONS[entry.to]) return false;
+  if (!restorePlace('from', entry.fromPlace)) restoreStation('from', entry.from);
+  if (!restorePlace('to', entry.toPlace)) restoreStation('to', entry.to);
+  setQuickVia(entry.via);
+  setPlanMode('quick');
+  if (typeof openedQuickId !== 'undefined') { // a recent route that is also saved shows as the saved route
+    openedQuickId = savedRoutesHere().find(d => isQuickSaved(d) && sameQuick(d.inputs || {}, entry))?.id || null;
+  }
+  planRoute({ silent: true });
+  return plannerHasRoute('quick');
+}
+
+function openRecentRoute(entry) {
+  const view = document.getElementById('route-screen').dataset.view;
+  clearProgress('quick');
+  if (!showRecentRoute(entry)) { navTo('plan'); return; }
+  setActiveRoute('quick');
+  rememberRecentRoute();
+  navTo(view === 'map' ? 'map' : 'route');
+}
+
+// "Route · 7.1 km · today 10:32"
+function recentRouteSub(entry) {
+  const t = new Date(entry.at);
+  const when = isNaN(t) ? '' : t.toDateString() === new Date().toDateString()
+    ? `today ${t.toTimeString().slice(0, 5)}`
+    : t.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  return ['Route', entry.km != null ? `${entry.km} km` : '', when].filter(Boolean).join(' · ');
+}
+
 // My routes: the route open now, the recent ones, and the saved ones (with
 // ⋯ to rename, copy or delete). The same list in the pop-up from the route
 // bar and on the Route tab with no route open.
@@ -894,6 +969,10 @@ function routeList() {
   // The day plan a saved route took the place of
   const kept = typeof unsavedDay === 'function' ? unsavedDay() : null;
   if (kept) recent.push({ icon: 'day', label: kept.title, sub: keptDaySub(kept), run: openUnsavedDay });
+  // Routes to a destination planned before (not the one on screen now)
+  const onScreen = plannerHasRoute('quick') && selected.from && selected.to ? quickInputs() : null;
+  recentRoutes().filter(r => !onScreen || !sameQuick(r, onScreen)).slice(0, 6).forEach(r =>
+    recent.push({ icon: 'flag', label: r.title || 'Route', sub: recentRouteSub(r), run: () => openRecentRoute(r) }));
   const shown = typeof shownSavedRoute === 'function' && activeRoute && plannerHasRoute(activeRoute) ? shownSavedRoute() : null;
   savedRoutesHere().forEach(day => saved.push({ icon: isQuickSaved(day) ? 'flag' : 'day', label: day.name, sub: savedRouteSub(day),
     on: day.id === shown?.id, id: day.id, run: () => openSavedDay(day.id) }));
@@ -1003,6 +1082,8 @@ function tabbarHeight() {
 }
 
 function resetPlanner() {
+  quickVia = []; // another area: no stops on the way from the last one
+  renderQuickVia();
   if (typeof stopEditingQuick === 'function') stopEditingQuick(); // another area: not changing a saved route here
   resetSide('from');
   resetSide('to');
@@ -1026,10 +1107,17 @@ function resetPlanner() {
 // Reopened halfway down the mountain: bring back the route being followed.
 function restoreQuickRoute() {
   const saved = loadProgress('quick');
-  if (!saved || !(saved.done > 0) || saved.done >= saved.total) return;
+  if (!saved || !(saved.done > 0) || saved.done >= saved.total) {
+    // Nothing ticked yet: the route that was open still comes back (the
+    // last one planned), so closing the app never loses it.
+    const last = recentRoutes()[0];
+    if (last && storedActiveRoute() === 'quick') showRecentRoute(last);
+    return;
+  }
   if (!STATIONS[saved.from] || !STATIONS[saved.to]) return;
   restoreStation('from', saved.from);
   restoreStation('to', saved.to);
+  setQuickVia(saved.via);
   planRoute({ silent: true });
 }
 
@@ -1088,7 +1176,7 @@ let allowedDiff = new Set(DIFF_LEVELS);
 function openSheet(side) {
   activeSide = side;
   document.getElementById('sheet-title').textContent =
-    side === 'stop' ? 'Add a stop'
+    side === 'stop' ? 'Add a stop' : side === 'via' ? 'Add a stop on the way'
       : side === 'from' || side === 'dstart' ? 'Choose starting point' : 'Choose destination';
   document.getElementById('sheet-search').value = '';
   setSheetKind('lifts', false);
@@ -1231,8 +1319,8 @@ function showSheetView() {
 function drawPickerMap() {
   renderPickerMap(document.getElementById('sheet-map'), sheetKind, {
     action: pickActionLabel(), liftCard: liftCardHtml, placeCard: placeCardHtml,
-    onLift: lift => activeSide === 'stop' ? addDayStop(liftStop(lift)) : pickStation(lift.dal, lift, 'dal'),
-    onPlace: place => activeSide === 'stop' ? addDayStop(placeStop(place)) : pickPlace(place),
+    onLift: lift => activeSide === 'stop' ? addDayStop(liftStop(lift)) : activeSide === 'via' ? addQuickVia(liftStop(lift)) : pickStation(lift.dal, lift, 'dal'),
+    onPlace: place => activeSide === 'stop' ? addDayStop(placeStop(place)) : activeSide === 'via' ? addQuickVia(placeStop(place)) : pickPlace(place),
   }).catch(err => {
     console.warn(err);
     sheetView = 'list';
@@ -1251,10 +1339,7 @@ function renderSheet() {
   if (sheetKind !== 'lifts') { renderPlaceList(list, query); return; }
 
   const lifts = LIFTS.filter(lift => !query ||
-    lift.nr.toLowerCase().includes(query) ||
-    lift.name.toLowerCase().includes(query) ||
-    STATIONS[lift.dal]?.name.toLowerCase().includes(query) ||
-    STATIONS[lift.berg]?.name.toLowerCase().includes(query))
+    searchHit([lift.nr, liftCode(lift.nr), lift.name, STATIONS[lift.dal]?.name, STATIONS[lift.berg]?.name], query))
     .sort((a, b) => {
       const ca = liftCode(a.nr), cb = liftCode(b.nr);
       if (ca && cb) return liftOrder.compare(ca, cb);
@@ -1282,7 +1367,7 @@ function renderSheet() {
       <span class="station-item-name">${escapeHtml(lift.name)}</span>
       ${liftStatusHtml(lift.nr)}
     `;
-    btn.addEventListener('click', () => activeSide === 'stop' ? addDayStop(liftStop(lift)) : pickStation(lift.dal, lift, 'dal'));
+    btn.addEventListener('click', () => activeSide === 'stop' ? addDayStop(liftStop(lift)) : activeSide === 'via' ? addQuickVia(liftStop(lift)) : pickStation(lift.dal, lift, 'dal'));
     list.appendChild(btn);
   });
 
@@ -1378,7 +1463,7 @@ function placeSub(place, station) {
 
 function renderPlaceList(list, query) {
   const places = areaPlaces(sheetKind)
-    .filter(p => !query || p.name.toLowerCase().includes(query))
+    .filter(p => !query || searchHit([p.name], query))
     .map(p => ({ ...p, at: placeStation(p) }))
     .filter(p => p.at);
   PLACE_GROUPS[sheetKind].forEach(([group, label]) => {
@@ -1395,7 +1480,7 @@ function renderPlaceList(list, query) {
         <span class="station-item-name">${escapeHtml(place.name)}${place.kind === 'peak' && place.ele ? ` <small>${place.ele} m</small>` : ''}
           <span class="place-sub">${escapeHtml(placeSub(place, place.at))}</span></span>
       `;
-      btn.addEventListener('click', () => activeSide === 'stop' ? addDayStop(placeStop(place)) : pickPlace(place));
+      btn.addEventListener('click', () => activeSide === 'stop' ? addDayStop(placeStop(place)) : activeSide === 'via' ? addQuickVia(placeStop(place)) : pickPlace(place));
       list.appendChild(btn);
     });
   });
@@ -1461,14 +1546,14 @@ function liftIcon(lift) {
 const PLACE_KIND_LABEL = { restaurant: 'Restaurant', viewpoint: 'Viewpoint', snowpark: 'Snow park', town: 'Town', village: 'Village', hamlet: 'Hamlet', peak: 'Peak' };
 
 function pickActionLabel() {
-  return { from: 'Start here', dstart: 'Start here', to: 'Go here', dend: 'End here', stop: 'Add as stop' }[activeSide] || 'Choose';
+  return { from: 'Start here', dstart: 'Start here', to: 'Go here', dend: 'End here', stop: 'Add as stop', via: 'Go via here' }[activeSide] || 'Choose';
 }
 
 function liftCardHtml(lift) {
   const data = (currentArea?.liften || []).find(l => l.liftNr === lift.nr);
   const status = liftStatusHtml(lift.nr);
   const facts = [tagLabel({ type: lift.type, echteLift: lift.echteLift }), data?.tijd ? `${data.tijd} min ride` : ''].filter(Boolean).join(' · ');
-  const from = activeSide === 'stop' ? '' : `<span class="pick-card-at">From the bottom: ${escapeHtml(shortName(STATIONS[lift.dal]?.name, 34))}</span>`;
+  const from = activeSide === 'stop' || activeSide === 'via' ? '' : `<span class="pick-card-at">From the bottom: ${escapeHtml(shortName(STATIONS[lift.dal]?.name, 34))}</span>`;
   return `<div class="pick-card">${liftIcon(lift)}<span class="pick-card-text">
       <strong>${escapeHtml([liftCode(lift.nr), lift.name].filter(Boolean).join(' '))}</strong>
       <span class="pick-card-facts">${escapeHtml(facts)}</span>
@@ -1539,6 +1624,72 @@ function setEndField(show) {
   document.getElementById('end-field').style.display = show ? 'block' : 'none';
   document.getElementById('end-add').style.display   = show ? 'none' : 'inline-flex';
   document.getElementById('dstart-label').textContent = show ? 'Start' : 'Start & end';
+}
+
+// ── Stops on the way (a route to a destination) ──────────────────────────────
+//
+// Between start and destination: lifts to ride or places to pass (a hut, a
+// viewpoint), in the order they were added. The route goes through each in
+// turn: start → stop 1 → stop 2 → destination (planQuickPath). The same
+// kinds of stop as the day planner's (liftStop, placeStop in dayplan.js).
+
+let quickVia = []; // [{ id, kind, name, station, sub }]
+const MAX_VIA = 5;
+
+function addQuickVia(stop) {
+  closeSheet();
+  if (!stop || quickVia.some(v => v.id === stop.id) || quickVia.length >= MAX_VIA) return;
+  quickVia.push(stop);
+  renderQuickVia();
+}
+
+function removeQuickVia(i) {
+  quickVia.splice(i, 1);
+  renderQuickVia();
+}
+
+// The stops of a saved or restored route, by id
+function setQuickVia(ids) {
+  quickVia = (ids || []).map(id => typeof stopById === 'function' ? stopById(id) : null).filter(Boolean);
+  renderQuickVia();
+}
+
+function renderQuickVia() {
+  const el = document.getElementById('quick-via');
+  if (!el) return;
+  el.innerHTML = quickVia.map((stop, i) => `
+    <div class="stop-row">
+      <span class="lift-ico ico-place">${PLACE_ICONS[stop.kind] || ICONS.start}</span>
+      <span class="stop-name">${escapeHtml(stop.name)}<span class="place-sub">${escapeHtml(stop.sub || '')}</span></span>
+      <button type="button" class="stop-btn" onclick="removeQuickVia(${i})" aria-label="Remove this stop">${ui('x')}</button>
+    </div>`).join('');
+  document.getElementById('via-add').style.display = quickVia.length >= MAX_VIA ? 'none' : '';
+}
+
+// The route through every stop: one stretch after another, joined.
+// Answers { path, cost }, or { failedVia } naming the stop no route reaches.
+function planQuickPath() {
+  const points = [
+    { station: selected.from.id },
+    // a lift: to its bottom station, then up with it (ridden, not just reached)
+    ...quickVia.flatMap(v => {
+      const lift = v.kind === 'lift' && LIFTS.find(l => `lift:${l.nr}` === v.id);
+      return lift ? [{ station: lift.dal, name: v.name }, { station: lift.berg, name: v.name }] : [{ station: v.station, name: v.name }];
+    }),
+    { station: selected.to.id, name: 'the destination' },
+  ].filter((p, i, all) => i === 0 || p.station !== all[i - 1].station);
+  const path = [];
+  let cost = 0;
+  for (let i = 1; i < points.length; i++) {
+    const leg = dijkstra(points[i - 1].station, points[i].station);
+    if (!leg || !leg.path.length) {
+      const stop = points.slice(1, i + 1).reverse().find(p => p.name && p.name !== 'the destination');
+      return { failedVia: points[i].name === 'the destination' ? (stop?.name || 'these stops') : points[i].name };
+    }
+    path.push(...leg.path);
+    cost += leg.cost;
+  }
+  return { path, cost };
 }
 
 function swapSides() {
@@ -1831,15 +1982,17 @@ function planRoute(options = {}) {
     markMissing(['from', 'to'].filter(side => !selected[side]));
     return;
   }
-  if (selected.from.id === selected.to.id) {
+  if (selected.from.id === selected.to.id && !quickVia.length) {
     errorEl.textContent = 'Starting point and destination are the same.';
     errorEl.classList.add('visible');
     return;
   }
 
-  const result = dijkstra(selected.from.id, selected.to.id);
-  if (!result || !result.path.length) {
-    errorEl.textContent = avoidedLifts.size || avoidedPistes.size
+  const result = planQuickPath();
+  if (!result.path || !result.path.length) {
+    errorEl.textContent = quickVia.length && result.failedVia
+      ? `No route via ${result.failedVia}. Remove that stop or choose another.`
+      : avoidedLifts.size || avoidedPistes.size
       ? 'No route without the lifts and pistes you avoid. Remove one from the list.'
       : busAllowed('pref-bus')
         ? 'No route found between these two stations.'
@@ -1936,11 +2089,11 @@ function renderRoute(result) {
 
   // For the map view: the route as planned, transfers included.
   lastQuickPath = result.path;
-  lastQuickTitle = `${pointLabel(selected.from)} → ${pointLabel(selected.to)}`;
+  lastQuickTitle = `${pointLabel(selected.from)} → ${pointLabel(selected.to)}` + (quickVia.length ? ` · via ${quickVia.map(v => v.name).join(', ')}` : '');
 
   const signature = [selected.from.id, ...visibleSteps.map(e => e.liftNr || e.pisteNr), selected.to.id].join('>');
   quickTracker = makeCheckable(stepsEl, 'quick', signature, quickStatus, {
-    from: selected.from.id, to: selected.to.id, diff: [...allowedDiff], bus: busAllowed('pref-bus'), drag: dragAllowed('pref-drag'),
+    from: selected.from.id, to: selected.to.id, via: quickVia.map(v => v.id), diff: [...allowedDiff], bus: busAllowed('pref-bus'), drag: dragAllowed('pref-drag'),
   });
   if (routeViews.quick === 'map') drawPlannerMap('quick');
 }
@@ -2074,7 +2227,32 @@ function quickStatus(done, items) {
   // Always: steps done, and the km and time still to go.
   const text = done === items.length ? 'Destination reached!'
     : `${done} of ${items.length} steps · ${km.toFixed(1)} km · ~${left} min to go`;
-  renderProgress('p-progress', done, items.length, text);
+  renderProgress('p-progress', done, items.length, text, changeRouteButton('quick'));
+}
+
+// ✎ Change on the progress line of the route open now, saved or not: back to
+// the planner it was made with, with its start, stops and destination (or the
+// day's settings). A saved route opens as "Changing <name>", with Update this
+// route; any other route is planned again from there (the one before stays
+// under Recent).
+function changeRouteButton(kind) {
+  return `<button type="button" class="progress-change" onclick="changeOpenRoute('${kind}')">${ui('edit')} Change</button>`;
+}
+
+function changeOpenRoute(kind) {
+  if (kind === 'quick') {
+    const saved = typeof shownSavedQuick === 'function' ? shownSavedQuick() : null;
+    if (saved) return editSavedQuick(saved.id);
+    setPlanMode('quick');
+    navTo('plan');
+    window.scrollTo(0, 0);
+    return;
+  }
+  const savedDay = typeof shownSavedDay === 'function' ? shownSavedDay() : null;
+  if (savedDay) return openSavedDay(savedDay.id, { edit: true });
+  setPlanMode('day');
+  navTo('plan');
+  document.getElementById('day-card')?.scrollIntoView({ block: 'start' });
 }
 
 // One route step (a lift or a piste) as a DOM element. `clock` is an optional
@@ -2857,6 +3035,7 @@ function planRouteClicked() {
   planRoute();
   if (plannerHasRoute('quick') && !document.getElementById('err').classList.contains('visible')) {
     setActiveRoute('quick');
+    rememberRecentRoute();
     navTo('route');
   }
 }
@@ -2993,6 +3172,8 @@ const INTRO_STEPS = [
       setPlanMode('quick');
       resetSide('from');
       resetSide('to');
+      quickVia = [];
+      renderQuickVia();
       document.getElementById('result').classList.remove('visible');
       document.getElementById('err').classList.remove('visible');
     } },
@@ -3021,12 +3202,13 @@ const INTRO_STEPS = [
       if (selected.from?.id !== tourDemo.from) restoreStation('from', tourDemo.from);
       restoreStation('to', tourDemo.to);
     } },
+  { target: ['#via-add'], title: 'Stops on the way', text: 'Want to go via a certain lift or hut? Add a stop on the way: the route rides that lift or passes that place.' },
   { target: ['#plan-quick .prefs-row'], title: 'Your preferences', text: 'The difficulty you want, your pace, and lifts or pistes to avoid. They apply to every route.' },
   { target: ['#plan-quick .plan-btn'], title: 'Calculate', text: 'Calculate route finds the way that suits you best.' },
   // Following it
   { target: ['.route-picker-row'], title: 'Your route', text: 'Route shows the route you follow. Tap its name to switch to a recent or saved route.',
     enter: () => { if (tourDemo) planRouteClicked(); } },
-  { target: ['#p-progress'], title: 'How far you are', text: 'Steps done, and the km and time still to go.' },
+  { target: ['#p-progress'], title: 'How far you are', text: 'Steps done, and the km and time still to go. ✎ Change takes you back to the planner to change this route.' },
   { target: ['#steps .checkable'], title: 'One step at a time', text: 'Each lift and piste with its number and colour, as on the signs, with its time and length. Hold or swipe a step to avoid that lift or piste.' },
   { target: ['#steps .checkable .step-check'], title: 'Tick it off', text: 'Done with a step? Tap its circle: it is ticked off and the next one lights up.',
     demo: () => document.querySelector('#steps .checkable.next .step-check')?.click() },
@@ -3098,7 +3280,7 @@ function tourBegin() {
     area: currentArea?.id || null,
     screen: currentScreen(),
     planMode: typeof planMode === 'string' ? planMode : 'quick',
-    from: side(selected.from), to: side(selected.to),
+    from: side(selected.from), to: side(selected.to), via: quickVia.map(v => v.id),
     quick: currentArea ? plannerHasRoute('quick') : false,
     active: activeRoute, routeClosed,
     openedQuickId: typeof openedQuickId === 'undefined' ? null : openedQuickId,
@@ -3190,6 +3372,7 @@ function tourRestore() {
   document.getElementById('err').classList.remove('visible');
   if (st.from) restoreStation('from', st.from.id);
   if (st.to) restoreStation('to', st.to.id);
+  setQuickVia(st.via);
   if (st.quick) planRoute({ silent: true }); // its ticks come back from the stored progress
   routeClosed = st.routeClosed;
   activeRoute = null;

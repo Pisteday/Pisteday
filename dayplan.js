@@ -1416,7 +1416,7 @@ function dayStatus(done, items) {
 
   // Replanning is in the step menu (hold a step or swipe it left); only
   // running late brings a button of its own (the red bar).
-  renderProgress('dp-progress', done, total, text);
+  renderProgress('dp-progress', done, total, text, changeRouteButton('day'));
 
   const lateBtn = document.getElementById('dp-late');
   if (isLate) {

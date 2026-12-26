@@ -5115,3 +5115,32 @@ body.touring #route-menu {
   padding: 4px 0;
   font-size: 0.85rem;
 }
+
+/* ✎ Change on a route's progress line: back to its planner (changeOpenRoute) */
+.progress-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.progress-change .ui-icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* Stops on the way, between start and destination (a route to a destination) */
+.quick-via:not(:empty) {
+  margin-top: 10px;
+}
+.via-add {
+  display: inline-block;
+  margin: 8px 0 4px;
+}
