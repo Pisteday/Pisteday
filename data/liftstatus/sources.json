@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "minShare": 75,
  "areas": {
   "4-vallees-verbier-la-tzoumaz-nendaz-veys-ch": {
@@ -83,6 +83,18 @@
     {
      "provider": "lumiplan",
      "station": "aussois"
+    }
+   ]
+  },
+  "autrans-grand-domaine-la-sure-fr": {
+   "name": "Autrans - Grand domaine la Sure",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "autrans-meaudre"
     }
    ]
   },
@@ -233,12 +245,24 @@
   "courchevel-fr": {
    "name": "Courchevel",
    "country": "FR",
-   "share": 90,
+   "share": 96,
    "bron": "lumiplan.pro",
    "sources": [
     {
      "provider": "lumiplan",
      "station": "courchevel"
+    }
+   ]
+  },
+  "crest-voland-cohennoz-fr": {
+   "name": "Crest-Voland Cohennoz",
+   "country": "FR",
+   "share": 86,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "crest-voland"
     }
    ]
   },
@@ -257,7 +281,7 @@
   "devoluy-fr": {
    "name": "Dévoluy",
    "country": "FR",
-   "share": 94,
+   "share": 78,
    "bron": "lumiplan.pro",
    "sources": [
     {
@@ -287,18 +311,6 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/engelberg"
-    }
-   ]
-  },
-  "espace-diamant-fr": {
-   "name": "Espace Diamant",
-   "country": "FR",
-   "share": 97,
-   "bron": "lumiplan.pro",
-   "sources": [
-    {
-     "provider": "lumiplan",
-     "station": "espace-diamant"
     }
    ]
   },
@@ -471,6 +483,18 @@
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/golm"
+    }
+   ]
+  },
+  "gourette-fr": {
+   "name": "Gourette",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "gourette"
     }
    ]
   },
@@ -780,11 +804,15 @@
    "name": "Lauchernalp",
    "country": "CH",
    "share": 100,
-   "bron": "intermaps.com",
+   "bron": "intermaps.com, infosnow.ch",
    "sources": [
     {
      "provider": "intermaps",
      "project": "https://winter.intermaps.com/lauchernalp"
+    },
+    {
+     "provider": "infosnow",
+     "pid": 43
     }
    ]
   },
@@ -857,6 +885,30 @@
     {
      "provider": "lumiplan",
      "station": "les-menuires"
+    }
+   ]
+  },
+  "les-rousses-ch": {
+   "name": "Les Rousses",
+   "country": "CH",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "les-rousses"
+    }
+   ]
+  },
+  "les-saisies-fr": {
+   "name": "Les Saisies",
+   "country": "FR",
+   "share": 100,
+   "bron": "lumiplan.pro",
+   "sources": [
+    {
+     "provider": "lumiplan",
+     "station": "espace-diamant"
     }
    ]
   },
@@ -959,7 +1011,7 @@
   "montagnes-de-lans-fr": {
    "name": "Montagnes de Lans",
    "country": "FR",
-   "share": 92,
+   "share": 100,
    "bron": "lumiplan.pro",
    "sources": [
     {
@@ -1007,7 +1059,7 @@
   "obertauern-at": {
    "name": "Obertauern",
    "country": "AT",
-   "share": 96,
+   "share": 81,
    "bron": "intermaps.com",
    "sources": [
     {
@@ -1389,7 +1441,7 @@
   "skiwelt-wilder-kaiser-brixental-at": {
    "name": "SkiWelt Wilder Kaiser - Brixental",
    "country": "AT",
-   "share": 96,
+   "share": 99,
    "bron": "skiwelt.at",
    "sources": [
     {
@@ -1487,7 +1539,7 @@
   "val-d-allos-la-foux-fr": {
    "name": "Val d'Allos - La Foux",
    "country": "FR",
-   "share": 80,
+   "share": 87,
    "bron": "lumiplan.pro",
    "sources": [
     {
@@ -1559,7 +1611,7 @@
   "weisssee-gletscherwelt-at": {
    "name": "Weißsee Gletscherwelt",
    "country": "AT",
-   "share": 88,
+   "share": 100,
    "bron": "intermaps.com",
    "sources": [
     {
